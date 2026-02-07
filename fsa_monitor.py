@@ -30,7 +30,14 @@ and reports whether spending is at, above, or below the contribution.
 # =============================================================================
 
 # Prompt for total FSA contribution (whole number); max $3,200 stated in prompt
-contribution = int(input("Enter your total FSA contribution for the year (maximum allowed is $3,200): "))
+while True:
+    try:
+        contribution = int(input("Enter your total FSA contribution for the year (maximum allowed is $3,200): "))
+        if contribution >= 0:
+            break
+    except ValueError:
+        pass
+    print("Please enter a single whole number.")
 
 # Running total of expenditure amounts and count of expenditures
 total_expenditures = 0
@@ -38,9 +45,16 @@ expenditure_count = 0
 
 # While loop: prompt for each expenditure until user enters 0
 while True:
-    amount = int(input("Enter the amount of an FSA-approved expenditure (enter 0 to finish): "))
+    try:
+        amount = int(input("Enter the amount of an FSA-approved expenditure (enter 0 to finish): "))
+    except ValueError:
+        print("Please enter one amount at a time (a single whole number).")
+        continue
     if amount == 0:
         break
+    if amount < 0:
+        print("Please enter a non-negative amount.")
+        continue
     total_expenditures += amount
     expenditure_count += 1
 
